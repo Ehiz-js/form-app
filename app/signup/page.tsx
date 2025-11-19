@@ -1,8 +1,12 @@
 "use client";
+import { useState } from "react";
 import BackButton from "../components/BackButton";
 import { useRouter } from "next/navigation";
 
 const SignupPage = () => {
+	const [email, setEmail] = useState("");
+	const [password, setPassword] = useState("");
+	const [confirmPassword, setConfirmPassword] = useState("");
 	const router = useRouter();
 
 	function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -28,6 +32,8 @@ const SignupPage = () => {
 						<input
 							type="email"
 							id="email"
+							value={email}
+							onChange={(e) => setEmail(e.target.value)}
 							placeholder="you@example.com"
 							required
 							className="px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -44,6 +50,8 @@ const SignupPage = () => {
 						<input
 							type="password"
 							id="password"
+							value={password}
+							onChange={(e) => setPassword(e.target.value)}
 							placeholder="••••••••"
 							required
 							className="px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -60,6 +68,8 @@ const SignupPage = () => {
 						<input
 							type="password"
 							id="confirm-password"
+							value={confirmPassword}
+							onChange={(e) => setConfirmPassword(e.target.value)}
 							placeholder="••••••••"
 							required
 							className="px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"

@@ -2,20 +2,17 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Spinner from "./components/Spinner";
+import { useAuth } from "./contexts/AuthContext";
 
 const page = () => {
 	const router = useRouter();
-	let isLoggedIn;
+	const { isAuthenticated } = useAuth();
 
 	useEffect(() => {
-		isLoggedIn = JSON.parse(localStorage.getItem("isLoggedIn") || "false");
-
-		if (!isLoggedIn) {
-			router.replace("/landing");
-		}
+		if (!isAuthenticated) router.replace("/landing");
 	}, []);
 
-	if (!isLoggedIn) return <Spinner />;
+	if (!isAuthenticated) return <Spinner />;
 
 	return <div>Welcome to the Main App!</div>;
 };
