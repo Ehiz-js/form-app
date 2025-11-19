@@ -31,8 +31,9 @@ const LoginPage = () => {
 		e.preventDefault();
 		if (password.length < 6) {
 			setMessage("Password must be at least 6 characters");
-		}
-		if (message === "") {
+		} else if (!/\S+@\S+\.\S+/.test(email)) {
+			setMessage("Enter a valid email");
+		} else {
 			const successMessage = login(email, password);
 			setMessage(successMessage);
 		}
@@ -62,6 +63,7 @@ const LoginPage = () => {
 							onChange={(e) => setEmail(e.target.value)}
 							placeholder="you@example.com"
 							className="px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+							required
 						/>
 					</div>
 
@@ -70,7 +72,7 @@ const LoginPage = () => {
 							htmlFor="password"
 							className="mb-1 font-medium text-gray-700"
 						>
-							Password <span className="text-xs">(8 characters minimum)</span>
+							Password <span className="text-xs">(6 characters minimum)</span>
 						</label>
 						<input
 							type="password"

@@ -7,9 +7,14 @@ import {
 	ReactNode,
 } from "react";
 import { useLocalStorageState } from "../hooks/useLocalStorageState";
-import { AuthContextType, AuthState, AuthAction } from "../types/types";
+import { AuthContextType, AuthState, AuthAction, User } from "../types/types";
 
 const initialState = { user: null, isAuthenticated: false };
+
+const signupData = {
+	email: "",
+	password: "",
+};
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -33,7 +38,7 @@ function reducer(state: AuthState, action: AuthAction): AuthState {
 }
 
 function AuthProvider({ children }: { children: ReactNode }) {
-	const [users, setUsers] = useLocalStorageState([], "formapp_session");
+	const [users, setUsers] = useLocalStorageState<User[]>([], "formapp_session");
 	const [{ user, isAuthenticated }, dispatch] = useReducer(
 		reducer,
 		initialState,
@@ -49,17 +54,51 @@ function AuthProvider({ children }: { children: ReactNode }) {
 		}
 	);
 
-	function login(email: string, password: string): string {
-		return "eogs";
+	function login(email: string, password: string) {
+		const user = users.find(
+			(u) => u.email === email && u.password === password
+		);
+		if (user) {
+			dispatch({ type: "LOGIN", payload: user });
+			return `Login successful! Welcome back ${user.firstName}`;
+		} else {
+			return "Invalid email or password";
+		}
 	}
-	function signup(email: string, password: string): string {
-		return "eogs";
+	function postSignupData(email: string, password: string) {
+		signupData.email = email;
+		signupData.password = password;
 	}
-	function logout() {}
+	function getSignupData() {
+		return signupData;
+	}
+	function createUser(newUser: User) {
+		const currentUsers = users || [];
+		const userExists = currentUsers.some(
+			(user) => user.email === newUser.email
+		);
+		if (userExists) {
+			return "User already exists! Please login";
+		}
+		setUsers([...currentUsers, newUser]);
+		dispatch({ type: "LOGIN", payload: newUser });
+		return "Signup successful!";
+	}
+	function logout() {
+		dispatch({ type: "LOGOUT" });
+	}
 
 	return (
 		<AuthContext.Provider
-			value={{ user, isAuthenticated, login, signup, logout }}
+			value={{
+				user,
+				isAuthenticated,
+				login,
+				postSignupData,
+				getSignupData,
+				createUser,
+				logout,
+			}}
 		>
 			{children}
 		</AuthContext.Provider>
