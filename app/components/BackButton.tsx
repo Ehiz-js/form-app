@@ -8,7 +8,7 @@ export default function BackButton() {
 	return (
 		<button
 			onClick={() => router.back()}
-			className="text-xl p-2 hover:bg-gray-100 rounded"
+			className="flex items-center justify-center w-10 h-10 text-blue-600 hover:text-white hover:bg-blue-600 rounded-full transition"
 			aria-label="Go back"
 		>
 			&#8592;
