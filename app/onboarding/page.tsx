@@ -25,7 +25,6 @@ export default function OnboardingPage() {
 			const delay = setTimeout(() => {
 				router.replace("/");
 			}, 1000);
-			setFormData(initialFormData);
 
 			return () => clearTimeout(delay);
 		}
