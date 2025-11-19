@@ -21,10 +21,11 @@ export default function OnboardingPage() {
 	useEffect(() => {
 		if (isAuthenticated) {
 			setMessage(`Signup successful! Welcome In!`);
-			setFormData(initialFormData);
+
 			const delay = setTimeout(() => {
 				router.replace("/");
 			}, 1000);
+			setFormData(initialFormData);
 
 			return () => clearTimeout(delay);
 		}
